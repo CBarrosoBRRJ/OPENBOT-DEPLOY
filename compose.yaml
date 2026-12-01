@@ -1,0 +1,17 @@
+# Cópia do docker/compose.yaml oficial (nightly-labs/openbot) + pull_policy: always.
+# Usado pelo serviço agentes/openbot no Easypanel. Ver ORCA_DECISOES (item 26).
+services:
+  openbot:
+    image: ghcr.io/nightly-labs/openbot:latest
+    pull_policy: always   # baixa a estável mais nova a cada implantação (Caio, 01/12/2026)
+    restart: unless-stopped
+    security_opt:
+      - seccomp=./seccomp.json
+      - no-new-privileges:true
+    shm_size: 1g
+    stop_grace_period: 60s
+    volumes:
+      - openbot-data:/data
+
+volumes:
+  openbot-data:
